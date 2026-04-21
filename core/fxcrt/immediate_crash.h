@@ -102,6 +102,16 @@
 
 #endif  // defined(ARCH_CPU_ARM64)
 
+#elif defined(__EMSCRIPTEN__)
+
+#define TRAP_SEQUENCE1_() __builtin_trap()
+#define TRAP_SEQUENCE2_() __builtin_trap()
+
+// TODO does this have to be a void function?
+// [[noreturn]] inline void ImmediateCrash() {
+//     __builtin_trap();
+// }
+
 #else
 
 #error No supported trap sequence!
