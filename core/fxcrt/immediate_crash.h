@@ -114,7 +114,8 @@
 
 #else
 
-#error No supported trap sequence!
+#define TRAP_SEQUENCE1_() abort()
+#define TRAP_SEQUENCE2_() abort()
 
 #endif  // COMPILER_GCC
 
